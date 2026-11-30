@@ -23,13 +23,14 @@
             android:id="@+id/item_time"
             style="@style/WidgetTodaySchedule.Time"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:layout_marginStart="6dp" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/item_title"
         style="@style/WidgetTodaySchedule.ItemTitle"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
     <TextView

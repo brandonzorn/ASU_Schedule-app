@@ -38,13 +38,13 @@
         <TextView
             android:id="@+id/item_title"
             style="@style/WidgetTodaySchedule.ItemTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
         <TextView
             android:id="@+id/item_meta"
             style="@style/WidgetTodaySchedule.ItemMeta"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
         <TextView

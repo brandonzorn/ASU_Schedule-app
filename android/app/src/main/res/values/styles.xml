@@ -30,11 +30,15 @@
         <item name="android:textSize">@dimen/widget_text_size_pair</item>
         <item name="android:textColor">@color/widget_primary</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
     </style>
 
     <style name="WidgetTodaySchedule.Time">
         <item name="android:textSize">@dimen/widget_text_size_caption</item>
         <item name="android:textColor">@color/widget_text_secondary</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
     </style>
 
     <style name="WidgetTodaySchedule.ItemTitle">
