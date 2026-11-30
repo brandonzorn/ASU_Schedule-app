@@ -10,10 +10,15 @@ import androidx.annotation.RequiresApi
 
 @RequiresApi(Build.VERSION_CODES.O)
 class TodayScheduleWidgetService : RemoteViewsService() {
-    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory =
-        Factory(applicationContext)
+    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = Factory(
+        applicationContext,
+        intent.getIntExtra(EXTRA_ITEM_LAYOUT, R.layout.today_schedule_widget_item),
+    )
 
-    private class Factory(private val context: Context) : RemoteViewsFactory {
+    private class Factory(
+        private val context: Context,
+        private val itemLayoutRes: Int,
+    ) : RemoteViewsFactory {
         private var rows: List<TodayScheduleRow> = emptyList()
 
         override fun onCreate() = Unit
@@ -31,7 +36,7 @@ class TodayScheduleWidgetService : RemoteViewsService() {
 
         override fun getViewAt(position: Int): RemoteViews? {
             val row = rows.getOrNull(position) ?: return null
-            val views = RemoteViews(context.packageName, R.layout.today_schedule_widget_item)
+            val views = RemoteViews(context.packageName, itemLayoutRes)
 
             views.setViewVisibility(
                 R.id.item_pair_column,

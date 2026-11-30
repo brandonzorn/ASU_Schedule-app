@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.util.SizeF
 import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
 import java.time.LocalDate
@@ -19,9 +20,7 @@ import java.util.Locale
 @RequiresApi(Build.VERSION_CODES.O)
 class TodayScheduleWidget : AppWidgetProvider() {
     override fun onUpdate(
-        context: Context,
-        appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray
+        context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray
     ) {
         for (appWidgetId in appWidgetIds) {
             updateAppWidget(context, appWidgetManager, appWidgetId)
@@ -75,13 +74,47 @@ class TodayScheduleWidget : AppWidgetProvider() {
     }
 }
 
+internal const val EXTRA_ITEM_LAYOUT = "com.bzorn.asu_schedule.EXTRA_ITEM_LAYOUT"
+
+private const val BREAKPOINT_HEIGHT_DP = 110f
+private const val NARROW_WIDTH_DP = 110f
+private const val WIDE_WIDTH_DP = 250f
+
 @RequiresApi(Build.VERSION_CODES.O)
 internal fun updateAppWidget(
-    context: Context,
-    appWidgetManager: AppWidgetManager,
-    appWidgetId: Int
+    context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int
 ) {
-    val views = RemoteViews(context.packageName, R.layout.today_schedule_widget)
+    val wide = buildViews(
+        context, appWidgetId,
+        R.layout.today_schedule_widget,
+        R.layout.today_schedule_widget_item,
+    )
+    val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val narrow = buildViews(
+            context, appWidgetId,
+            R.layout.today_schedule_vertical_widget,
+            R.layout.today_schedule_vertical_widget_item,
+        )
+        RemoteViews(
+            mapOf(
+                SizeF(NARROW_WIDTH_DP, BREAKPOINT_HEIGHT_DP) to narrow,
+                SizeF(WIDE_WIDTH_DP, BREAKPOINT_HEIGHT_DP) to wide,
+            )
+        )
+    } else {
+        wide
+    }
+    appWidgetManager.updateAppWidget(appWidgetId, views)
+}
+
+@RequiresApi(Build.VERSION_CODES.O)
+private fun buildViews(
+    context: Context,
+    appWidgetId: Int,
+    layoutRes: Int,
+    itemLayoutRes: Int,
+): RemoteViews {
+    val views = RemoteViews(context.packageName, layoutRes)
     val locale = Locale.getDefault()
 
     val title = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d MMMM", locale))
@@ -100,6 +133,7 @@ internal fun updateAppWidget(
 
     val serviceIntent = Intent(context, TodayScheduleWidgetService::class.java).apply {
         putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+        putExtra(EXTRA_ITEM_LAYOUT, itemLayoutRes)
         data = Uri.parse(toUri(Intent.URI_INTENT_SCHEME))
     }
     views.setRemoteAdapter(R.id.widget_list, serviceIntent)
@@ -121,5 +155,5 @@ internal fun updateAppWidget(
         views.setPendingIntentTemplate(R.id.widget_list, itemTemplate)
     }
 
-    appWidgetManager.updateAppWidget(appWidgetId, views)
+    return views
 }

@@ -26,8 +26,8 @@ object TodayScheduleWidgetData {
     private const val KEY = "today_schedule_widget_data"
 
     fun load(context: Context, today: LocalDate = LocalDate.now()): TodayScheduleState {
-        val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY, null) ?: return TodayScheduleState.NoData
+        val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            ?: return TodayScheduleState.NoData
         return try {
             parse(context, raw, today)
         } catch (_: Exception) {
@@ -35,8 +35,7 @@ object TodayScheduleWidgetData {
         }
     }
 
-    private fun JSONObject.str(name: String): String =
-        if (isNull(name)) "" else optString(name)
+    private fun JSONObject.str(name: String): String = if (isNull(name)) "" else optString(name)
 
 
     private fun parse(context: Context, raw: String, today: LocalDate): TodayScheduleState {
@@ -56,8 +55,9 @@ object TodayScheduleWidgetData {
         for (i in 0 until (notes?.length() ?: 0)) {
             val note = notes!!.getJSONObject(i)
             val pairs = note.optJSONArray("pairs")
-            val pairsText = (0 until (pairs?.length() ?: 0))
-                .joinToString(", ") { pairs!!.getInt(it).toString() }
+            val pairsText = (0 until (pairs?.length() ?: 0)).joinToString(", ") {
+                pairs!!.getInt(it).toString()
+            }
             val reason = note.str("reason")
             val text = if (pairsText.isEmpty()) {
                 context.getString(R.string.today_schedule_widget_note_all, reason)
@@ -77,8 +77,7 @@ object TodayScheduleWidgetData {
                 if (!lesson.isNull("subgroup")) {
                     add(
                         context.getString(
-                            R.string.today_schedule_widget_subgroup,
-                            lesson.getInt("subgroup")
+                            R.string.today_schedule_widget_subgroup, lesson.getInt("subgroup")
                         )
                     )
                 }
@@ -86,8 +85,7 @@ object TodayScheduleWidgetData {
             }
             rows += TodayScheduleRow(
                 pairLabel = context.getString(
-                    R.string.today_schedule_widget_pair,
-                    lesson.getInt("pair")
+                    R.string.today_schedule_widget_pair, lesson.getInt("pair")
                 ),
                 time = lesson.str("time").replace(" - ", "\u2013"),
                 title = lesson.str("discipline"),
