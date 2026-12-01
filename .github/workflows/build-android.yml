@@ -26,7 +26,7 @@ jobs:
         uses: flutter-actions/setup-flutter@v5
         with:
           channel: stable
-          version: 3.50.0
+          version: latest
           cache: true
           cache-sdk: true
 
