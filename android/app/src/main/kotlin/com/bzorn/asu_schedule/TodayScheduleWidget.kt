@@ -17,6 +17,10 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+internal const val EXTRA_ITEM_LAYOUT = "com.bzorn.asu_schedule.EXTRA_ITEM_LAYOUT"
+private const val NARROW_WIDTH_DP = 110f
+private const val WIDE_WIDTH_DP = 250f
+
 @RequiresApi(Build.VERSION_CODES.O)
 class TodayScheduleWidget : AppWidgetProvider() {
     override fun onUpdate(
@@ -44,7 +48,9 @@ class TodayScheduleWidget : AppWidgetProvider() {
             val manager = AppWidgetManager.getInstance(context)
             val ids =
                 manager.getAppWidgetIds(ComponentName(context, TodayScheduleWidget::class.java))
-            onUpdate(context, manager, ids)
+            if (ids.isNotEmpty()) {
+                onUpdate(context, manager, ids)
+            }
         } else {
             super.onReceive(context, intent)
         }
@@ -57,7 +63,6 @@ class TodayScheduleWidget : AppWidgetProvider() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
     }
-
 
     private fun scheduleMidnightRefresh(context: Context) {
         val triggerAt = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant()
@@ -76,39 +81,36 @@ class TodayScheduleWidget : AppWidgetProvider() {
     }
 }
 
-internal const val EXTRA_ITEM_LAYOUT = "com.bzorn.asu_schedule.EXTRA_ITEM_LAYOUT"
-
-private const val BREAKPOINT_HEIGHT_DP = 110f
-private const val NARROW_WIDTH_DP = 110f
-private const val WIDE_WIDTH_DP = 250f
-
 @RequiresApi(Build.VERSION_CODES.O)
 internal fun updateAppWidget(
     context: Context,
     appWidgetManager: AppWidgetManager,
     appWidgetId: Int
 ) {
-    val wide = buildViews(
+    val widgetLayout = R.layout.today_schedule_widget
+
+    val narrow = buildViews(
         context,
         appWidgetId,
-        R.layout.today_schedule_widget,
-        R.layout.today_schedule_widget_item
+        widgetLayout,
+        R.layout.today_schedule_widget_item_narrow
     )
+
     val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val narrow = buildViews(
+        val wide = buildViews(
             context,
             appWidgetId,
-            R.layout.today_schedule_widget,
-            R.layout.today_schedule_widget_item_narrow
+            widgetLayout,
+            R.layout.today_schedule_widget_item
         )
         RemoteViews(
             mapOf(
-                SizeF(NARROW_WIDTH_DP, BREAKPOINT_HEIGHT_DP) to narrow,
-                SizeF(WIDE_WIDTH_DP, BREAKPOINT_HEIGHT_DP) to wide
+                SizeF(NARROW_WIDTH_DP, 0f) to narrow,
+                SizeF(WIDE_WIDTH_DP, 0f) to wide
             )
         )
     } else {
-        wide
+        narrow
     }
     appWidgetManager.updateAppWidget(appWidgetId, views)
 }
