@@ -20,7 +20,9 @@ import java.util.Locale
 @RequiresApi(Build.VERSION_CODES.O)
 class TodayScheduleWidget : AppWidgetProvider() {
     override fun onUpdate(
-        context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray
     ) {
         for (appWidgetId in appWidgetIds) {
             updateAppWidget(context, appWidgetManager, appWidgetId)
@@ -82,23 +84,27 @@ private const val WIDE_WIDTH_DP = 250f
 
 @RequiresApi(Build.VERSION_CODES.O)
 internal fun updateAppWidget(
-    context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int
+    context: Context,
+    appWidgetManager: AppWidgetManager,
+    appWidgetId: Int
 ) {
     val wide = buildViews(
-        context, appWidgetId,
+        context,
+        appWidgetId,
         R.layout.today_schedule_widget,
-        R.layout.today_schedule_widget_item,
+        R.layout.today_schedule_widget_item
     )
     val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         val narrow = buildViews(
-            context, appWidgetId,
-            R.layout.today_schedule_vertical_widget,
-            R.layout.today_schedule_vertical_widget_item,
+            context,
+            appWidgetId,
+            R.layout.today_schedule_widget,
+            R.layout.today_schedule_widget_item_narrow
         )
         RemoteViews(
             mapOf(
                 SizeF(NARROW_WIDTH_DP, BREAKPOINT_HEIGHT_DP) to narrow,
-                SizeF(WIDE_WIDTH_DP, BREAKPOINT_HEIGHT_DP) to wide,
+                SizeF(WIDE_WIDTH_DP, BREAKPOINT_HEIGHT_DP) to wide
             )
         )
     } else {
@@ -112,7 +118,7 @@ private fun buildViews(
     context: Context,
     appWidgetId: Int,
     layoutRes: Int,
-    itemLayoutRes: Int,
+    itemLayoutRes: Int
 ): RemoteViews {
     val views = RemoteViews(context.packageName, layoutRes)
     val locale = Locale.getDefault()
