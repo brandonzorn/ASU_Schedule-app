@@ -22,7 +22,8 @@ class TodayScheduleWidgetService {
       return;
     }
 
-    final String today = toIsoDate(DateTime.now());
+    final DateTime now = DateTime.now();
+    final String today = toIsoDate(now);
     if (today.compareTo(schedule.weekStart) < 0 ||
         today.compareTo(schedule.weekEnd) > 0) {
       return;
@@ -30,7 +31,7 @@ class TodayScheduleWidgetService {
 
     try {
       final Map<String, Object?> payload = <String, Object?>{
-        "savedAt": DateTime.now().toUtc().toIso8601String(),
+        "savedAt": now.toUtc().toIso8601String(),
         "weekStart": schedule.weekStart,
         "weekEnd": schedule.weekEnd,
         "days": <String, Object?>{
