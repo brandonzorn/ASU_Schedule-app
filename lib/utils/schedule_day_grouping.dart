@@ -34,14 +34,12 @@ List<DaySchedule> groupScheduleByDay(ScheduleWeek schedule) {
   }
 
   final List<DaySchedule> days = <DaySchedule>[];
-  for (int i = 0; i < 7; i++) {
-    final String dateStr = toIsoDate(
-      DateTime.utc(start.year, start.month, start.day + i),
-    );
+  for (int i = 0; i < DateTime.daysPerWeek; i++) {
+    final DateTime date = DateTime.utc(start.year, start.month, start.day + i);
+    final String dateStr = toIsoDate(date);
 
-    final List<ScheduleLesson> lessons = List<ScheduleLesson>.from(
-      lessonsByDate[dateStr] ?? const <ScheduleLesson>[],
-    )..sort(_compareLessons);
+    final List<ScheduleLesson> dayLessons = (lessonsByDate[dateStr] ?? const [])
+      ..sort(_compareLessons);
 
     final List<ScheduleCancellation> cancellations = schedule.cancellations
         .where(
@@ -51,15 +49,15 @@ List<DaySchedule> groupScheduleByDay(ScheduleWeek schedule) {
         )
         .toList();
 
-    if (lessons.isEmpty && cancellations.isEmpty) {
+    if ((dayLessons.isEmpty) && cancellations.isEmpty) {
       continue;
     }
 
     days.add(
       DaySchedule(
-        weekdayIndex: i,
+        weekdayIndex: date.weekday - 1,
         dateStr: dateStr,
-        lessons: lessons,
+        lessons: dayLessons,
         cancellations: cancellations,
       ),
     );
