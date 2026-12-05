@@ -38,7 +38,7 @@ List<DaySchedule> groupScheduleByDay(ScheduleWeek schedule) {
     final DateTime date = DateTime.utc(start.year, start.month, start.day + i);
     final String dateStr = toIsoDate(date);
 
-    final List<ScheduleLesson> dayLessons = (lessonsByDate[dateStr] ?? const [])
+    final List<ScheduleLesson> dayLessons = (lessonsByDate[dateStr] ?? [])
       ..sort(_compareLessons);
 
     final List<ScheduleCancellation> cancellations = schedule.cancellations
