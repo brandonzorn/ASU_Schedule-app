@@ -35,7 +35,7 @@ class const CancellationBanner({
           Expanded(
             child: Text(
               text,
-              style: textTheme.bodySmall?.copyWith(color: foreground),
+              style: textTheme.bodyMedium?.copyWith(color: foreground),
             ),
           ),
         ],
