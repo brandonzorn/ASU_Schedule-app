@@ -38,9 +38,10 @@ class const DayScheduleCard({
             ),
             const Divider(height: 8),
 
-            for (final ScheduleCancellation c in cancellations) ...[
+            for (final (int index, ScheduleCancellation c)
+                in cancellations.indexed) ...[
               CancellationBanner(cancellation: c),
-              const SizedBox(height: 8),
+              if (index != cancellations.length - 1) const SizedBox(height: 8),
             ],
             for (final (int index, ScheduleLesson lesson)
                 in lessons.indexed) ...[
