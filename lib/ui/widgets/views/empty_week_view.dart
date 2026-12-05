@@ -2,11 +2,10 @@ import "package:asu_schedule/i18n/app_localizations.dart";
 import "package:asu_schedule/utils/date_format.dart";
 import "package:material_ui/material_ui.dart";
 
-class EmptyWeekView extends StatelessWidget {
-  final String? nextLessonDate;
-
-  const EmptyWeekView({required this.nextLessonDate, super.key});
-
+class const EmptyWeekView({
+  required final String? nextLessonDate,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations i18n = AppLocalizations.of(context)!;

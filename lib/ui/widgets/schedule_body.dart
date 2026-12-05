@@ -9,12 +9,11 @@ import "package:asu_schedule/utils/localization_extensions.dart";
 import "package:asu_schedule/utils/schedule_day_grouping.dart";
 import "package:material_ui/material_ui.dart";
 
-class ScheduleBody extends StatelessWidget {
+class const ScheduleBody({
+  required final ScheduleController controller,
+  super.key,
+}) extends StatelessWidget {
   static const double _maxContentWidth = 840;
-
-  final ScheduleController controller;
-
-  const ScheduleBody({required this.controller, super.key});
 
   @override
   Widget build(BuildContext context) {

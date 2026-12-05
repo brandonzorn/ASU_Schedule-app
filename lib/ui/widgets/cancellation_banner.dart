@@ -2,11 +2,10 @@ import "package:asu_schedule/i18n/app_localizations.dart";
 import "package:asu_schedule/models/schedule_models.dart";
 import "package:material_ui/material_ui.dart";
 
-class CancellationBanner extends StatelessWidget {
-  final ScheduleCancellation cancellation;
-
-  const CancellationBanner({required this.cancellation, super.key});
-
+class const CancellationBanner({
+  required final ScheduleCancellation cancellation,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations i18n = AppLocalizations.of(context)!;

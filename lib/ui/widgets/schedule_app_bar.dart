@@ -7,23 +7,15 @@ import "package:asu_schedule/ui/widgets/theme_mode_menu.dart";
 import "package:asu_schedule/ui/widgets/week_selector_bar.dart";
 import "package:material_ui/material_ui.dart";
 
-class ScheduleAppBar extends StatelessWidget implements PreferredSizeWidget {
+class const ScheduleAppBar({
+  required final ScheduleController controller,
+  required final ThemeMode themeMode,
+  required final ValueChanged<ThemeMode> onThemeModeChanged,
+  required final int activeFiltersCount,
+  required final VoidCallback? onFiltersPressed,
+  super.key,
+}) extends StatelessWidget implements PreferredSizeWidget {
   static const double _weekBarHeight = 54;
-
-  final ScheduleController controller;
-  final ThemeMode themeMode;
-  final ValueChanged<ThemeMode> onThemeModeChanged;
-  final int activeFiltersCount;
-  final VoidCallback? onFiltersPressed;
-
-  const ScheduleAppBar({
-    required this.controller,
-    required this.themeMode,
-    required this.onThemeModeChanged,
-    required this.activeFiltersCount,
-    required this.onFiltersPressed,
-    super.key,
-  });
 
   @override
   Size get preferredSize => Size.fromHeight(

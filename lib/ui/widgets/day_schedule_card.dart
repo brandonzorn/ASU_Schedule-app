@@ -5,22 +5,14 @@ import "package:asu_schedule/ui/widgets/lesson_tile.dart";
 import "package:asu_schedule/utils/date_format.dart";
 import "package:material_ui/material_ui.dart";
 
-class DayScheduleCard extends StatelessWidget {
-  final String weekdayName;
-  final String dateStr;
-  final List<ScheduleLesson> lessons;
-  final List<ScheduleCancellation> cancellations;
-  final Map<int, PairItem> pairs;
-
-  const DayScheduleCard({
-    required this.weekdayName,
-    required this.dateStr,
-    required this.lessons,
-    required this.cancellations,
-    required this.pairs,
-    super.key,
-  });
-
+class const DayScheduleCard({
+  required final String weekdayName,
+  required final String dateStr,
+  required final List<ScheduleLesson> lessons,
+  required final List<ScheduleCancellation> cancellations,
+  required final Map<int, PairItem> pairs,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
@@ -46,10 +38,12 @@ class DayScheduleCard extends StatelessWidget {
             ),
             const Divider(height: 8),
 
-            for (final ScheduleCancellation c in cancellations)
+            for (final ScheduleCancellation c in cancellations) ...[
               CancellationBanner(cancellation: c),
+              const SizedBox(height: 8),
+            ],
             for (final (int index, ScheduleLesson lesson)
-                in lessons.indexed) ...<Widget>[
+                in lessons.indexed) ...[
               LessonTile(lesson: lesson, pairInfo: pairs[lesson.pair]),
               if (index != lessons.length - 1) const Divider(height: 8),
             ],

@@ -2,16 +2,11 @@ import "package:asu_schedule/i18n/app_localizations.dart";
 import "package:asu_schedule/utils/localization_extensions.dart";
 import "package:material_ui/material_ui.dart";
 
-class ThemeModeMenu extends StatelessWidget {
-  final ThemeMode themeMode;
-  final ValueChanged<ThemeMode> onChanged;
-
-  const ThemeModeMenu({
-    required this.themeMode,
-    required this.onChanged,
-    super.key,
-  });
-
+class const ThemeModeMenu({
+  required final ThemeMode themeMode,
+  required final ValueChanged<ThemeMode> onChanged,
+  super.key,
+}) extends StatelessWidget {
   static IconData iconFor(ThemeMode mode) => switch (mode) {
     ThemeMode.system => Icons.brightness_auto_outlined,
     ThemeMode.light => Icons.light_mode_outlined,

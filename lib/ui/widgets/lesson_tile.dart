@@ -4,12 +4,11 @@ import "package:asu_schedule/models/reference_models.dart";
 import "package:asu_schedule/models/schedule_models.dart";
 import "package:material_ui/material_ui.dart";
 
-class LessonTile extends StatelessWidget {
-  final ScheduleLesson lesson;
-  final PairItem? pairInfo;
-
-  const LessonTile({required this.lesson, super.key, this.pairInfo});
-
+class const LessonTile({
+  required final ScheduleLesson lesson,
+  final PairItem? pairInfo,
+  super.key,
+}) extends StatelessWidget {
   static bool _has(String? value) => value != null && value.trim().isNotEmpty;
 
   @override

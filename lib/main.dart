@@ -34,16 +34,11 @@ Future<void> main() async {
   );
 }
 
-class SchedionApp extends StatelessWidget {
-  final ScheduleController controller;
-  final ThemeController themeController;
-
-  const SchedionApp({
-    required this.controller,
-    required this.themeController,
-    super.key,
-  });
-
+class const SchedionApp({
+  required final ScheduleController controller,
+  required final ThemeController themeController,
+  super.key,
+}) extends StatelessWidget {
   static const Color _seedColor = Color(0xFF2563EB);
 
   ThemeData _buildTheme(Brightness brightness, ColorScheme? dynamicScheme) {

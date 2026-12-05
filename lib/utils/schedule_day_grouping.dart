@@ -1,19 +1,12 @@
 import "package:asu_schedule/models/schedule_models.dart";
 import "package:asu_schedule/utils/date_format.dart";
 
-class DaySchedule {
-  final int weekdayIndex;
-  final String dateStr;
-  final List<ScheduleLesson> lessons;
-  final List<ScheduleCancellation> cancellations;
-
-  const DaySchedule({
-    required this.weekdayIndex,
-    required this.dateStr,
-    required this.lessons,
-    required this.cancellations,
-  });
-}
+class const DaySchedule({
+  required final int weekdayIndex,
+  required final String dateStr,
+  required final List<ScheduleLesson> lessons,
+  required final List<ScheduleCancellation> cancellations,
+});
 
 int _compareLessons(ScheduleLesson a, ScheduleLesson b) {
   final int byPair = a.pair.compareTo(b.pair);
@@ -49,7 +42,7 @@ List<DaySchedule> groupScheduleByDay(ScheduleWeek schedule) {
         )
         .toList();
 
-    if ((dayLessons.isEmpty) && cancellations.isEmpty) {
+    if (dayLessons.isEmpty && cancellations.isEmpty) {
       continue;
     }
 

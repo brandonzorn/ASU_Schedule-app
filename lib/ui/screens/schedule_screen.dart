@@ -8,16 +8,11 @@ import "package:asu_schedule/ui/widgets/schedule_app_bar.dart";
 import "package:asu_schedule/ui/widgets/schedule_body.dart";
 import "package:material_ui/material_ui.dart";
 
-class ScheduleScreen extends StatelessWidget {
-  final ScheduleController controller;
-  final ThemeController themeController;
-
-  const ScheduleScreen({
-    required this.controller,
-    required this.themeController,
-    super.key,
-  });
-
+class const ScheduleScreen({
+  required final ScheduleController controller,
+  required final ThemeController themeController,
+  super.key,
+}) extends StatelessWidget {
   int get _activeFiltersCount => <int?>[
     controller.selectedCourse,
     controller.selectedGroupId,

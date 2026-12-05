@@ -1,10 +1,9 @@
 import "package:material_ui/material_ui.dart";
 
-class CacheBanner extends StatelessWidget {
-  final String message;
-
-  const CacheBanner({required this.message, super.key});
-
+class const CacheBanner({
+  required final String message,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;

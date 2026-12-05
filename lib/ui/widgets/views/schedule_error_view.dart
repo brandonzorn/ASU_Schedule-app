@@ -1,16 +1,11 @@
 import "package:asu_schedule/i18n/app_localizations.dart";
 import "package:material_ui/material_ui.dart";
 
-class ScheduleErrorView extends StatelessWidget {
-  final String message;
-  final VoidCallback onRetry;
-
-  const ScheduleErrorView({
-    required this.message,
-    required this.onRetry,
-    super.key,
-  });
-
+class const ScheduleErrorView({
+  required final String message,
+  required final VoidCallback onRetry,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations i18n = AppLocalizations.of(context)!;

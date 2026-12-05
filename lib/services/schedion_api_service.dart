@@ -6,13 +6,12 @@ import "package:asu_schedule/services/api/api_config.dart";
 import "package:asu_schedule/services/storage_service.dart";
 import "package:dio/dio.dart";
 
-class SchedionApiService {
+class SchedionApiService(
+  final StorageService _storage,
+) {
   static const String _logName = "SchedionApi";
 
   final Dio _dio = SchedionApiConfig.createDio();
-  final StorageService _storage;
-
-  SchedionApiService(this._storage);
 
   Future<Response<dynamic>> _requestWithRetry(
     Future<Response<dynamic>> Function() request,

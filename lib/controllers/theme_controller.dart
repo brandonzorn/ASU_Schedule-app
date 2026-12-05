@@ -3,11 +3,9 @@ import "dart:developer";
 import "package:asu_schedule/services/storage_service.dart";
 import "package:material_ui/material_ui.dart";
 
-class ThemeController extends ChangeNotifier {
-  final StorageService _storage;
-
-  ThemeController(this._storage);
-
+class ThemeController(
+  final StorageService _storage,
+) extends ChangeNotifier {
   ThemeMode themeMode = ThemeMode.system;
 
   Future<void> initialize() async {

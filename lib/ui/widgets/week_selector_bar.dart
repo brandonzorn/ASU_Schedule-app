@@ -5,18 +5,12 @@ import "package:asu_schedule/models/enums.dart";
 import "package:asu_schedule/models/reference_models.dart";
 import "package:material_ui/material_ui.dart";
 
-class WeekSelectorBar extends StatefulWidget {
-  final List<WeekItem> weeks;
-  final String? selectedWeekStart;
-  final ValueChanged<String> onWeekSelected;
-
-  const WeekSelectorBar({
-    required this.weeks,
-    required this.selectedWeekStart,
-    required this.onWeekSelected,
-    super.key,
-  });
-
+class const WeekSelectorBar({
+  required final List<WeekItem> weeks,
+  required final String? selectedWeekStart,
+  required final ValueChanged<String> onWeekSelected,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<WeekSelectorBar> createState() => _WeekSelectorBarState();
 }

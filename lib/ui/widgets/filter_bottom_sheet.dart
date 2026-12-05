@@ -2,22 +2,19 @@ import "package:asu_schedule/i18n/app_localizations.dart";
 import "package:asu_schedule/models/schedule_models.dart";
 import "package:material_ui/material_ui.dart";
 
-class FilterBottomSheet extends StatefulWidget {
-  final ScheduleFilters filters;
-  final int? initialCourse;
-  final int? initialGroupId;
-  final int? initialTeacherId;
-  final void Function({int? course, int? groupId, int? teacherId}) onApply;
-
-  const FilterBottomSheet({
-    required this.filters,
-    required this.onApply,
-    super.key,
-    this.initialCourse,
-    this.initialGroupId,
-    this.initialTeacherId,
-  });
-
+class const FilterBottomSheet({
+  required final ScheduleFilters filters,
+  required final void Function({
+    int? course,
+    int? groupId,
+    int? teacherId,
+  })
+  onApply,
+  final int? initialCourse,
+  final int? initialGroupId,
+  final int? initialTeacherId,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<FilterBottomSheet> createState() => _FilterBottomSheetState();
 }

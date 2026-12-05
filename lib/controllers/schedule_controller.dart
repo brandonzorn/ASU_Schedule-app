@@ -8,18 +8,12 @@ import "package:asu_schedule/services/storage_service.dart";
 import "package:asu_schedule/services/today_schedule_widget_service.dart";
 import "package:flutter/foundation.dart";
 
-class ScheduleController extends ChangeNotifier {
+class ScheduleController({
+  required final SchedionApiService _api,
+  required final StorageService _storage,
+  required final TodayScheduleWidgetService _widget,
+}) extends ChangeNotifier {
   static const String _logName = "ScheduleController";
-
-  final SchedionApiService _api;
-  final StorageService _storage;
-  final TodayScheduleWidgetService _widget;
-
-  ScheduleController({
-    required this._api,
-    required this._storage,
-    required this._widget,
-  });
 
   Map<int, PairItem> pairs = <int, PairItem>{};
   WeekList? weekList;
