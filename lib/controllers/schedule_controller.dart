@@ -6,6 +6,7 @@ import "package:asu_schedule/models/schedule_models.dart";
 import "package:asu_schedule/services/schedion_api_service.dart";
 import "package:asu_schedule/services/storage_service.dart";
 import "package:asu_schedule/services/today_schedule_widget_service.dart";
+import "package:asu_schedule/utils/schedule_day_grouping.dart";
 import "package:flutter/foundation.dart";
 
 class ScheduleController({
@@ -18,6 +19,8 @@ class ScheduleController({
   Map<int, PairItem> pairs = <int, PairItem>{};
   WeekList? weekList;
   ScheduleWeek? schedule;
+
+  List<DaySchedule> days = const [];
 
   String? selectedWeek;
   int? selectedCourse;
@@ -112,6 +115,7 @@ class ScheduleController({
       }
 
       schedule = result;
+      days = groupScheduleByDay(result);
       selectedWeek = result.weekStart;
       unawaited(_widget.publish(result, pairs));
     } catch (e) {
@@ -122,6 +126,7 @@ class ScheduleController({
       errorMessage = _messageOf(e);
       if (showLoading) {
         schedule = null;
+        days = const [];
       }
     } finally {
       if (requestId == _requestId) {

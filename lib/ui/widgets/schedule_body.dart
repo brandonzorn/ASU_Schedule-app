@@ -35,8 +35,6 @@ class const ScheduleBody({
       );
     }
 
-    final List<DaySchedule> days = groupScheduleByDay(schedule);
-
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -50,10 +48,10 @@ class const ScheduleBody({
             padding: const EdgeInsets.all(16),
             children: <Widget>[
               if (error != null) ErrorBanner(message: i18n.errorText(error)),
-              if (days.isEmpty)
+              if (controller.days.isEmpty)
                 EmptyWeekView(nextLessonDate: schedule.nextLessonDate)
               else
-                for (final DaySchedule day in days)
+                for (final DaySchedule day in controller.days)
                   DayScheduleCard(
                     weekdayName: i18n.weekdayName(day.weekdayIndex),
                     dateStr: day.dateStr,
