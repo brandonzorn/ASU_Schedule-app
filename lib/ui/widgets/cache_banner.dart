@@ -11,7 +11,7 @@ class const CacheBanner({
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
     final AppLocalizations i18n = AppLocalizations.of(context)!;
 
-    final message = savedAt == null
+    final String message = savedAt == null
         ? i18n.cachedDataNoticeUnknown
         : i18n.cachedDataNotice(formatDateTime(savedAt!));
 
@@ -32,8 +32,9 @@ class const CacheBanner({
           Expanded(
             child: Text(
               message,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: colorScheme.onSecondaryContainer),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSecondaryContainer,
+              ),
             ),
           ),
         ],
