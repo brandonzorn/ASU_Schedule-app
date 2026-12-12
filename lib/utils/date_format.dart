@@ -13,3 +13,10 @@ String formatIsoDate(String iso) {
   }
   return "${parts[2]}.${parts[1]}.${parts[0]}";
 }
+
+String formatDateTime(DateTime dateTime) {
+  final DateTime local = dateTime.toLocal();
+  final String hours = local.hour.toString().padLeft(2, "0");
+  final String minutes = local.minute.toString().padLeft(2, "0");
+  return "${formatIsoDate(toIsoDate(local))} $hours:$minutes";
+}

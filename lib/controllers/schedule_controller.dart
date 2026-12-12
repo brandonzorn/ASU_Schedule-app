@@ -1,6 +1,7 @@
 import "dart:async";
 import "dart:developer";
 
+import "package:asu_schedule/models/cached_result.dart";
 import "package:asu_schedule/models/reference_models.dart";
 import "package:asu_schedule/models/schedule_models.dart";
 import "package:asu_schedule/services/schedion_api_service.dart";
@@ -29,6 +30,9 @@ class ScheduleController({
 
   bool isLoading = true;
   String? errorMessage;
+
+  bool isFromCache = false;
+  DateTime? cacheSavedAt;
 
   int _requestId = 0;
   bool _disposed = false;
@@ -104,7 +108,7 @@ class ScheduleController({
     notifyListeners();
 
     try {
-      final ScheduleWeek result = await _api.getSchedule(
+      final CachedResult<ScheduleWeek> result = await _api.getSchedule(
         week: selectedWeek,
         course: selectedCourse,
         groupId: selectedGroupId,
@@ -114,10 +118,15 @@ class ScheduleController({
         return;
       }
 
-      schedule = result;
-      days = groupScheduleByDay(result);
-      selectedWeek = result.weekStart;
-      unawaited(_widget.publish(result, pairs));
+      final ScheduleWeek week = result.data;
+      schedule = week;
+      days = groupScheduleByDay(week);
+      selectedWeek = week.weekStart;
+      isFromCache = result.fromCache;
+      cacheSavedAt = result.savedAt;
+      if (!result.fromCache) {
+        unawaited(_widget.publish(week, pairs));
+      }
     } catch (e) {
       if (requestId != _requestId) {
         return;
@@ -127,6 +136,8 @@ class ScheduleController({
       if (showLoading) {
         schedule = null;
         days = const [];
+        isFromCache = false;
+        cacheSavedAt = null;
       }
     } finally {
       if (requestId == _requestId) {

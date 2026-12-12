@@ -45,6 +45,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String cachedDataNotice(String date) {
+    return 'No connection to the server. Showing data saved on $date';
+  }
+
+  @override
+  String get cachedDataNoticeUnknown =>
+      'No connection to the server. Showing saved data';
+
+  @override
   String get noLessonsThisWeek => 'No classes this week';
 
   @override

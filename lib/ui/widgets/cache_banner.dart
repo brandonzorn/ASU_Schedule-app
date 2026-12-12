@@ -1,12 +1,19 @@
+import "package:asu_schedule/i18n/app_localizations.dart";
+import "package:asu_schedule/utils/date_format.dart";
 import "package:material_ui/material_ui.dart";
 
 class const CacheBanner({
-  required final String message,
+  required final DateTime? savedAt,
   super.key,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    final AppLocalizations i18n = AppLocalizations.of(context)!;
+
+    final message = savedAt == null
+        ? i18n.cachedDataNoticeUnknown
+        : i18n.cachedDataNotice(formatDateTime(savedAt!));
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),

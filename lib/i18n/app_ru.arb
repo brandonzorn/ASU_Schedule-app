@@ -19,6 +19,14 @@
       "reason": { "type": "String?" }
     }
   },
+  "cachedDataNotice": "Нет связи с сервером. Показаны сохранённые данные от {date}",
+  "@cachedDataNotice": {
+    "description": "Баннер: расписание загружено из кэша",
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "cachedDataNoticeUnknown": "Нет связи с сервером. Показаны сохранённые данные",
   "noLessonsThisWeek": "На этой неделе занятий нет",
   "nextLessonDate": "Ближайшее занятие: {date}",
   "@nextLessonDate": {

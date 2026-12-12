@@ -1,6 +1,7 @@
 import "package:asu_schedule/controllers/schedule_controller.dart";
 import "package:asu_schedule/i18n/app_localizations.dart";
 import "package:asu_schedule/models/schedule_models.dart";
+import "package:asu_schedule/ui/widgets/cache_banner.dart";
 import "package:asu_schedule/ui/widgets/day_schedule_card.dart";
 import "package:asu_schedule/ui/widgets/error_banner.dart";
 import "package:asu_schedule/ui/widgets/views/empty_week_view.dart";
@@ -47,6 +48,8 @@ class const ScheduleBody({
             ),
             padding: const EdgeInsets.all(16),
             children: <Widget>[
+              if (controller.isFromCache)
+                CacheBanner(savedAt: controller.cacheSavedAt),
               if (error != null) ErrorBanner(message: i18n.errorText(error)),
               if (controller.days.isEmpty)
                 EmptyWeekView(nextLessonDate: schedule.nextLessonDate)

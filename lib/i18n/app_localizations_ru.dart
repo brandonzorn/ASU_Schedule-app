@@ -45,6 +45,15 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String cachedDataNotice(String date) {
+    return 'Нет связи с сервером. Показаны сохранённые данные от $date';
+  }
+
+  @override
+  String get cachedDataNoticeUnknown =>
+      'Нет связи с сервером. Показаны сохранённые данные';
+
+  @override
   String get noLessonsThisWeek => 'На этой неделе занятий нет';
 
   @override

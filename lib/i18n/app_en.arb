@@ -13,6 +13,8 @@
   "lessonsCanceled": "Classes canceled",
   "canceledPairs": "Canceled classes",
   "canceledReason": "Canceled: {reason}",
+  "cachedDataNotice": "No connection to the server. Showing data saved on {date}",
+  "cachedDataNoticeUnknown": "No connection to the server. Showing saved data",
   "noLessonsThisWeek": "No classes this week",
   "nextLessonDate": "Next class: {date}",
   "retry": "Retry",

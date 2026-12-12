@@ -1,5 +1,7 @@
 import "dart:developer";
 
+import "package:asu_schedule/models/cached_json.dart";
+import "package:asu_schedule/models/cached_result.dart";
 import "package:asu_schedule/models/reference_models.dart";
 import "package:asu_schedule/models/schedule_models.dart";
 import "package:asu_schedule/services/api/api_config.dart";
@@ -62,15 +64,20 @@ class SchedionApiService(
     return "errorConnection";
   }
 
-  Future<T?> _readCache<T>(
+  Future<CachedResult<T>?> _readCache<T>(
     String cacheKey,
     T Function(Map<String, dynamic> json) parser,
   ) async {
     try {
-      final Map<String, dynamic>? cached = await _storage.getJsonCache(
-        cacheKey,
+      final CachedJson? cached = await _storage.getJsonCache(cacheKey);
+      if (cached == null) {
+        return null;
+      }
+      return CachedResult<T>(
+        data: parser(cached.data),
+        fromCache: true,
+        savedAt: cached.savedAt,
       );
-      return cached == null ? null : parser(cached);
     } catch (e, st) {
       log(
         "Failed to read cache $cacheKey",
@@ -82,7 +89,7 @@ class SchedionApiService(
     }
   }
 
-  Future<T> _fetchWithCache<T>({
+  Future<CachedResult<T>> _fetchWithCache<T>({
     required Future<Response<dynamic>> Function() request,
     required T Function(Map<String, dynamic> json) parser,
     required String cacheKey,
@@ -105,10 +112,10 @@ class SchedionApiService(
           stackTrace: st,
         );
       }
-      return result;
+      return CachedResult<T>(data: result);
     } on DioException catch (e) {
       if (_canUseCache(e)) {
-        final T? cached = await _readCache(cacheKey, parser);
+        final CachedResult<T>? cached = await _readCache(cacheKey, parser);
         if (cached != null) {
           return cached;
         }
@@ -125,30 +132,34 @@ class SchedionApiService(
     }
   }
 
-  Future<Map<int, PairItem>> getPairs() {
-    return _fetchWithCache<Map<int, PairItem>>(
-      request: () => _dio.get("/pairs"),
-      cacheKey: "cache_pairs",
-      parser: (Map<String, dynamic> json) {
-        final Iterable<PairItem> items = (json["items"] as List<dynamic>).map(
-          (e) => PairItem.fromJson(e as Map<String, dynamic>),
+  Future<Map<int, PairItem>> getPairs() async {
+    final CachedResult<Map<int, PairItem>> result =
+        await _fetchWithCache<Map<int, PairItem>>(
+          request: () => _dio.get("/pairs"),
+          cacheKey: "cache_pairs",
+          parser: (Map<String, dynamic> json) {
+            final Iterable<PairItem> items = (json["items"] as List<dynamic>)
+                .map(
+                  (e) => PairItem.fromJson(e as Map<String, dynamic>),
+                );
+            return <int, PairItem>{
+              for (final PairItem item in items) item.number: item,
+            };
+          },
         );
-        return <int, PairItem>{
-          for (final PairItem item in items) item.number: item,
-        };
-      },
-    );
+    return result.data;
   }
 
-  Future<WeekList> getWeeks() {
-    return _fetchWithCache<WeekList>(
+  Future<WeekList> getWeeks() async {
+    final CachedResult<WeekList> result = await _fetchWithCache<WeekList>(
       request: () => _dio.get("/weeks"),
       cacheKey: "cache_weeks",
       parser: WeekList.fromJson,
     );
+    return result.data;
   }
 
-  Future<ScheduleWeek> getSchedule({
+  Future<CachedResult<ScheduleWeek>> getSchedule({
     String? week,
     int? groupId,
     int? course,

@@ -161,6 +161,18 @@ abstract class AppLocalizations {
   /// **'Отменено: {reason}'**
   String canceledReason(String? reason);
 
+  /// Баннер: расписание загружено из кэша
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет связи с сервером. Показаны сохранённые данные от {date}'**
+  String cachedDataNotice(String date);
+
+  /// No description provided for @cachedDataNoticeUnknown.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет связи с сервером. Показаны сохранённые данные'**
+  String get cachedDataNoticeUnknown;
+
   /// No description provided for @noLessonsThisWeek.
   ///
   /// In ru, this message translates to:

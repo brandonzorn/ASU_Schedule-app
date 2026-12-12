@@ -1,6 +1,7 @@
 import "dart:convert";
 import "dart:developer";
 
+import "package:asu_schedule/models/cached_json.dart";
 import "package:shared_preferences/shared_preferences.dart";
 
 class StorageService {
@@ -11,6 +12,9 @@ class StorageService {
   static const String _teacherKey = "saved_teacher";
 
   static const String _themeKey = "theme_mode";
+
+  static const String _cachedAtField = "cachedAt";
+  static const String _payloadField = "payload";
 
   Future<String?> loadThemeMode() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -53,10 +57,16 @@ class StorageService {
 
   Future<void> saveJsonCache(String key, Map<String, dynamic> data) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(key, jsonEncode(data));
+    await prefs.setString(
+      key,
+      jsonEncode(<String, Object?>{
+        _cachedAtField: DateTime.now().toUtc().toIso8601String(),
+        _payloadField: data,
+      }),
+    );
   }
 
-  Future<Map<String, dynamic>?> getJsonCache(String key) async {
+  Future<CachedJson?> getJsonCache(String key) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? raw = prefs.getString(key);
     if (raw == null) {
@@ -66,7 +76,15 @@ class StorageService {
     try {
       final dynamic decoded = jsonDecode(raw);
       if (decoded is Map<String, dynamic>) {
-        return decoded;
+        final Object? payload = decoded[_payloadField];
+        final Object? cachedAt = decoded[_cachedAtField];
+        if (payload is Map<String, dynamic> && cachedAt is String) {
+          return CachedJson(
+            data: payload,
+            savedAt: DateTime.tryParse(cachedAt),
+          );
+        }
+        return CachedJson(data: decoded);
       }
     } on FormatException catch (e, st) {
       log(
