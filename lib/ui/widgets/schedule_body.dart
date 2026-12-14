@@ -19,7 +19,7 @@ class const ScheduleBody({
   @override
   Widget build(BuildContext context) {
     if (controller.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: LoadingIndicator());
     }
 
     final AppLocalizations i18n = AppLocalizations.of(context)!;
